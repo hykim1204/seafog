@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seafog 해기사 지식창고</title>
+<meta name="claude:search" content="해기사 오픈채팅 1년치 대화를 모두 읽고 정보가 담긴 질문과 답만 골라 정리한 검색형 지식창고입니다. 지망생, 가족, 초임사관, 경력사관 탭과 분류 칩, 검색창으로 원하는 답을 찾습니다. 파도에 흔들리는 배와 회전하는 등대 빛이 움직이는 첫 화면과 큰 숫자 통계가 있는 선원 커뮤니티 FAQ이자 승선 생활 안내서입니다.">
+<script>
+/* Google Analytics 4 — 측정 ID를 넣으면 켜진다 */
+window.GA_ID='G-XXXXXXXXXX';
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(/^G-[A-Z0-9]{6,}$/.test(GA_ID)&&GA_ID!=='G-XXXXXXXXXX'){
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ gtag('js',new Date());gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--sea:#1572c9;--deep:#0d2b45;--fog:#f6fbff;--card:#ffffff;
+--ink:#0d2b45;--mute:#5a7088;--line:#d9e8f3;
+--buoy:#ff6b4a;--buoy-ink:#d9482a;--chip:#eaf4fb;--lamp:#ffb800;--sky:#e3f4ff;--sun:#ffd23f;
+--warn:#fff0ea;--check:#e8f2fd}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--fog);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em}
+/* hero */
+header{background:linear-gradient(180deg,#d6efff 0%,#eef8ff 55%,#f6fbff 100%);color:var(--ink);position:relative;overflow:hidden}
+.stage{padding-top:0}.stage .art{margin:0}.stage svg{border-radius:22px;box-shadow:0 16px 40px rgba(21,114,201,.22)}
+.titleb{padding-block:26px 18px}.titleb h1{margin:0;white-space:nowrap;font-size:clamp(14px,3.7vw,52px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 36px;align-items:center;padding-bottom:8px}
+.cap{margin:12px 0 0;text-align:left;color:#3b5670;font-size:clamp(15px,1.5vw,17px)}.cap b{color:var(--sea)}
+.hero .lead{margin-bottom:16px}
+.kicker{display:inline-block;background:#fff3c4;color:#7a5200;border:1px solid var(--sun);border-radius:999px;padding:6px 15px;font-size:15px;font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(36px,5.6vw,60px);line-height:1.08;margin:0 0 16px;color:var(--ink)}
+h1 em{font-style:normal;color:var(--sea);background:linear-gradient(transparent 62%,#ffe58a 62%)}
+.lead{font-size:clamp(16px,1.6vw,18px);max-width:34em;margin:0 0 22px;color:#3b5670}
+.lead b{color:var(--ink)}
+.lead small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.sbox{position:relative;display:flex;gap:8px}
+#q{flex:1}
+.qgo{flex:none;font:inherit;font-size:17px;font-weight:700;padding:0 22px;border:0;border-radius:14px;background:var(--sea);color:#fff;min-height:56px;cursor:pointer;box-shadow:0 8px 24px rgba(21,114,201,.2)}
+.qgo:hover{background:#0f5fa8}
+.qdrop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(13,43,69,.2);padding:6px;max-height:60vh;overflow:auto}
+.qdrop button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.45;background:none;border:0;border-radius:8px;padding:10px 12px;color:var(--ink);cursor:pointer;min-height:44px}
+.qdrop button:hover{background:var(--chip)}
+.qdrop .all{font-weight:700;color:var(--sea);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px}
+.intro,#listh,article{scroll-margin-top:84px}
+article.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%,45%{box-shadow:0 0 0 5px var(--sun);border-color:var(--buoy)}100%{box-shadow:0 0 0 0 transparent}}
+.qdrop p{margin:0;padding:10px 12px;color:var(--mute);font-size:15px}
+#q{width:100%;font:inherit;font-size:17px;padding:16px 18px;border-radius:14px;border:2px solid #bfe0f5;background:#fff;color:var(--ink);min-height:56px;box-shadow:0 8px 24px rgba(21,114,201,.14)}
+#q:focus{outline:none;border-color:var(--sea)}
+.hint{font-size:14px;color:#3b5670;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hint button{background:#fff;border:1px solid #bfe0f5;color:var(--ink);font:inherit;font-size:14px;border-radius:999px;cursor:pointer;padding:6px 12px;min-height:36px}
+.hint button:hover{background:#fff3c4;border-color:var(--sun)}
+.art svg{display:block;width:100%;height:auto}
+.notice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;padding-top:18px}
+.notice>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;color:#3b5670}
+.notice h4{margin:0 0 4px;font-size:16px;color:var(--ink)}.notice p{margin:0}
+.red{color:#d92d20;font-weight:700}
+footer .red{color:#d92d20}
+.kk{display:inline-flex;align-items:center;gap:6px;background:#fee500;color:#191600;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px;min-height:44px;margin-top:8px;box-shadow:0 3px 0 #e0c800}
+.kk::before{content:"";width:18px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#191600}
+.kk:hover{background:#ffeb3b}.url{font-size:13px;color:var(--mute);margin-top:6px!important;overflow-wrap:anywhere}
+.join{margin:14px 0 0;font-size:15px;color:#3b5670;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.join .kk{margin-top:0}
+/* counters */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-block:18px 30px}
+.nums div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;overflow:hidden}
+.nums b{display:block;font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.08;color:var(--sea);white-space:nowrap}
+.nums b.hot{color:var(--buoy)}
+.nums span{font-size:14px;color:#3b5670}
+.nums em{font-style:normal;font-size:12px;color:var(--mute);margin-left:4px}
+.numh{margin:24px 0 -6px;font-size:16px;font-weight:700;color:var(--sea)}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0;margin:8px 0 30px;position:relative}
+.road div{position:relative;padding:22px 12px 0 0;border-top:3px solid var(--sea)}
+.road div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--sea)}
+.road div.now{border-top-color:var(--buoy)}.road div.now::before{background:var(--sun);border-color:var(--buoy)}
+.road b{display:block;font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:26px;color:var(--ink);line-height:1.1}
+.road span{font-size:14px;color:#3b5670}
+.brag{font-size:15px;color:#3b5670;margin:-14px 0 30px;max-width:62em}
+.brag b{color:var(--buoy-ink)}
+/* process */
+.how{background:#fff8e1;color:var(--ink)}
+.how .wrap{padding-block:40px}
+.how h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 6px}
+.how>.wrap>p{color:#3b5670;margin:0 0 22px;max-width:52em}
+.funnel{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.step .lab{font-size:15px;color:#3b5670}
+.step .lab b{display:block;color:var(--ink);font-size:17px}
+.bar{height:38px;border-radius:8px;background:linear-gradient(90deg,#5bc0ff,var(--sea));display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
+.bar.last{background:linear-gradient(90deg,var(--buoy),#ffa53c)}
+.promh{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:44px 0 18px;color:var(--ink)}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.crew div{background:#fff;border:2px solid var(--sun);border-top:8px solid var(--buoy);border-radius:16px;padding:20px 20px 22px}
+.crew b{display:block;font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;color:var(--buoy-ink);font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin-bottom:10px}
+.crew p{margin:0;font-size:17px;line-height:1.65;color:var(--ink)}
+/* good influence */
+.vow{background:var(--sun);color:var(--ink)}
+.vow .wrap{padding-block:34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.vow h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;margin:0}
+.vow p{margin:0;font-size:17px;line-height:1.7}
+@media(max-width:760px){.hero,.vow .wrap{grid-template-columns:minmax(0,1fr)}.stage{padding-top:14px}.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* audience nav */
+nav.aud{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(21,114,201,.12)}
+nav.aud .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.aud button{flex:none;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cfe3f2;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+nav.aud button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
+nav.aud button span{opacity:.75;margin-left:4px;font-size:13px}
+.intro{padding-block:24px 6px}
+.intro h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px;line-height:1.15}
+.intro p{margin:0;font-size:17px;max-width:60em;color:var(--mute)}
+.controls{padding-block:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:0;border-radius:8px;padding:8px 11px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--fog)}
+.chips button span{color:var(--mute);margin-left:3px}
+.chips button[aria-pressed=true] span{color:inherit;opacity:.7}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:4px 14px;border-bottom:1px solid var(--line)}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.count{font-size:15px;color:var(--mute)}
+.count b{color:var(--ink);font-size:18px}
+main{padding-block:8px 44px}
+.top h2,.list h2{font-size:22px;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+article .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.tag{background:var(--chip);border-radius:6px;padding:2px 8px}
+.n-c{background:var(--warn);color:var(--buoy-ink)}
+.n-k{background:var(--check);color:light-dark(#1d4f86,#8ab9ee)}
+.n-r{background:var(--ink);color:var(--fog)}
+article h3{font-size:17px;line-height:1.45;margin:0 0 8px}
+article p{margin:0;font-size:16px}
+article .short{font-weight:600;border-left:3px solid var(--buoy);padding-left:10px;margin-bottom:8px}
+details summary{cursor:pointer;color:var(--buoy-ink);font-size:15px;min-height:32px;display:flex;align-items:center}
+details[open] summary{margin-bottom:6px}
+.rel{margin-top:10px;display:grid;gap:6px}.rel b{font-size:14px;color:var(--mute)}.rel button{text-align:left;font:inherit;font-size:15px;background:var(--chip);color:var(--ink);border:0;border-radius:8px;padding:8px 10px;min-height:40px;cursor:pointer}.rel button::before{content:"→ ";color:var(--buoy-ink)}
+article .foot{margin-top:10px;font-size:13px;color:var(--mute)}
+article.hot{border-color:var(--buoy);border-width:2px}
+.list .grid{grid-template-columns:minmax(0,1fr)}
+.more{display:block;margin:18px auto 0;font:inherit;font-size:16px;padding:12px 24px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:48px;cursor:pointer}
+.empty{padding:30px 0;color:var(--mute)}
+mark{background:#ffe58a;color:#0d2b45;border-radius:3px;padding:0 1px}
+footer{background:#e3f4ff;color:#3b5670;font-size:15px}
+footer .wrap{padding-block:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+footer h4{color:var(--ink);margin:0 0 6px;font-size:16px}
+footer p{margin:0}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+/* scene motion */
+@media(prefers-reduced-motion:reduce){.k2,.k3,.bub,.horn{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.beam{transform-origin:470px 96px;animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
+.lampglow{animation:blink 3s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.55}50%{opacity:1}}
+.ship{transform-origin:200px 250px;animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-5px) rotate(1.4deg)}}
+.wv1{animation:slide 9s linear infinite}.wv2{animation:slide 6s linear infinite reverse}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+.fogd{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+.gull{animation:fly 16s linear infinite}
+@keyframes fly{from{transform:translate(-80px,10px)}50%{transform:translate(300px,-14px)}to{transform:translate(660px,6px)}}
+.wing{transform-origin:0 0;animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.5)}}
+.horn{transform-origin:240px 134px;animation:toot 7s ease-in-out infinite}
+@keyframes toot{0%,62%,100%{opacity:0;transform:scale(.6)}68%,88%{opacity:1;transform:scale(1)}}
+.bub{transform-origin:466px 0px;animation:pop 7s ease-in-out infinite;animation-delay:3.5s;opacity:0}
+@keyframes pop{0%,55%,100%{opacity:0;transform:scale(.7)}62%,90%{opacity:1;transform:scale(1)}}
+.fish{animation:jump 8s ease-in-out infinite}
+@keyframes jump{0%,70%,100%{transform:translate(0,30px) rotate(0);opacity:0}76%{opacity:1}82%{transform:translate(22px,-26px) rotate(40deg);opacity:1}90%{transform:translate(44px,24px) rotate(110deg);opacity:0}}
+.fogb{animation:drift 26s ease-in-out infinite alternate}.fogm{animation:drift2 18s ease-in-out infinite alternate}.fogf{animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift2{from{transform:translateX(0);opacity:.6}to{transform:translateX(160px);opacity:1}}
+.route{animation:sail 1.6s linear infinite}@keyframes sail{to{stroke-dashoffset:-38}}
+.kw{opacity:0;animation:kw 12s ease-in-out infinite}.k2{animation-delay:4s}.k3{animation-delay:8s}
+@keyframes kw{0%,100%{opacity:0;transform:translateY(8px)}6%,30%{opacity:1;transform:translateY(0)}36%{opacity:0;transform:translateY(-6px)}}
+.bottle{animation:bob 3.4s ease-in-out infinite;transform-origin:470px 267px}
+.wave{transform-origin:258px 182px;animation:waveh 1.2s ease-in-out infinite alternate}
+@keyframes waveh{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}
+}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="notice">
+  <div><h4>어떻게 만들었나</h4><p>카카오톡 오픈채팅 &#39;씨포그 해기사(해양대/해사고/오션폴리텍) 소통&amp;정보공유&#39;(2022.10.19 개설) 대화를 바탕으로, 정보가 오간 대화만 골라 독자별로 다시 썼습니다. <strong class="red">사진·첨부, 참여자 닉네임과 연락처, 특정 회사에 대한 평판성 발언은 넣지 않았습니다.</strong></p></div>
+  <div><h4>읽을 때 주의</h4><p>대부분 참여자 <strong class="red">개인의 경험담·의견이라 회사·시기마다 다를 수 있습니다.</strong> <b>확인 필요</b>는 규정·제도·금액·입시 기준이라 공식 자료(법령, 기관 공지, 모집요강, 회사 규정)로 꼭 확인하세요. <strong class="red">상충은 의견이 갈린 주제입니다.</strong></p></div>
+  <div><h4>더 묻고 싶다면</h4><p>Seafog 오픈채팅에 참여하여 선후배님께 물어보고 토론하세요.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">씨포그 오픈채팅 참여하기</a><p class="url">https://open.kakao.com/o/gF9jYnIe</p></div>
+  </div>
+  <div class="titleb">
+    <span class="kicker">다 함께 참여하고, 함께 성장하는 해기사 커뮤니티</span>
+    <h1 class="disp">바다 위 78만 번의 대화, <em>궁금한 건 여기서</em> 끝내세요</h1>
+  </div>
+  <div class="hero">
+   <div class="left">
+  <div class="stage">
+   <div class="art" aria-hidden="true">
+    <svg viewBox="0 -80 600 410">
+     <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc4f2"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38a9dd"/><stop offset="1" stop-color="#1565b8"/></linearGradient>
+      <linearGradient id="bm" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26343a"/><stop offset="1" stop-color="#11181b"/></linearGradient>
+      <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e0"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></radialGradient>
+     <radialGradient id="puff" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eef4f2" stop-opacity=".9"/><stop offset=".6" stop-color="#eef4f2" stop-opacity=".35"/><stop offset="1" stop-color="#eef4f2" stop-opacity="0"/></radialGradient>
+     </defs>
+     <rect y="-80" width="600" height="410" rx="22" fill="url(#sky)"/>
+     <circle cx="66" cy="-38" r="52" fill="url(#moon)" opacity=".7"/><circle cx="66" cy="-38" r="22" fill="#ffd23f"/><circle cx="60" cy="-44" r="7" fill="#fff3b0" opacity=".7"/>
+     <g fill="#fff" opacity="0"><circle cx="190" cy="40" r="1.4"/><circle cx="240" cy="74" r="1"/><circle cx="320" cy="30" r="1.3"/><circle cx="36" cy="120" r="1"/><circle cx="380" cy="62" r="1.1"/></g>
+     <path class="beam" d="M470 96 L40 30 L40 170 Z" fill="url(#bm)"/>
+     <path d="M360 210 C400 170 440 150 486 126 L512 126 C540 150 570 176 600 184 L600 222 L360 222Z" fill="#5cb89e"/>
+     <path d="M486 126 L512 126 C540 150 570 176 600 184 L600 222 L520 222Z" fill="#479f87"/>
+     <!-- lighthouse -->
+     <path d="M461 104 L479 104 L486 190 L454 190Z" fill="#f4f1e8"/>
+     <path d="M471 104 L479 104 L486 190 L472 190Z" fill="#cfd2ca"/>
+     <path d="M457 132 L483 132 L484 146 L456 146Z" fill="#e0442a"/><path d="M455 164 L485 164 L486 178 L454 178Z" fill="#e0442a"/>
+     <rect x="458" y="88" width="24" height="16" rx="2" fill="#ffd76a"/>
+     <circle class="lampglow" cx="470" cy="96" r="20" fill="#ffd76a" opacity=".6"/>
+     <path d="M452 88 L470 74 L488 88Z" fill="#13222a"/><rect x="452" y="102" width="36" height="4" fill="#13222a"/>
+     <g class="fogb"><ellipse cx="120" cy="170" rx="170" ry="42" fill="url(#puff)" opacity=".55"/><ellipse cx="380" cy="190" rx="200" ry="38" fill="url(#puff)" opacity=".5"/><ellipse cx="620" cy="160" rx="160" ry="40" fill="url(#puff)" opacity=".45"/></g>
+     <!-- gull -->
+     <g class="gull"><g transform="translate(0,22)"><path d="M-4 2 L-30 16" stroke="#3b5670" stroke-width="1.6"/><rect x="-392" y="-4" width="362" height="46" rx="6" fill="#1572c9"/><path d="M-392 -4 l-16 23 l16 23z" fill="#1572c9"/><text x="-211" y="29" text-anchor="middle" font-size="30" fill="#fff" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">991명이 함께 항해 중!</text><path class="wing" d="M0 0 C6 -8 12 -8 16 0" stroke="#3b5670" stroke-width="2.4" fill="none"/><path class="wing" d="M16 0 C20 -8 26 -8 32 0" stroke="#3b5670" stroke-width="2.4" fill="none"/></g></g>
+     <!-- sea -->
+     <rect y="214" width="600" height="116" fill="url(#sea)"/>
+     <path d="M470 222 L452 330 L500 330Z" fill="#ffd76a" opacity=".12"/>
+     <g class="wv2"><path d="M0 236 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#bfe8ff" stroke-width="2" fill="none" opacity=".6"/></g>
+     <path class="route" d="M338 246 C380 236 410 226 452 212" stroke="#ffd23f" stroke-width="3.5" stroke-dasharray="10 9" fill="none" opacity=".85"/>
+     <!-- ship -->
+     <g class="ship">
+      <path d="M62 226 L336 226 L316 262 L86 262Z" fill="url(#hull)"/>
+      <path d="M62 226 L336 226 L332 235 L66 235Z" fill="#c8372b"/>
+      <text x="100" y="257" font-size="22" fill="#e6eeec" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif" letter-spacing="2">SEAFOG</text>
+      <rect x="96" y="208" width="36" height="18" fill="#2b7d8c"/><rect x="134" y="208" width="36" height="18" fill="#e6a23a"/><rect x="172" y="208" width="36" height="18" fill="#2b7d8c"/><rect x="96" y="192" width="36" height="16" fill="#a8463a"/><rect x="172" y="192" width="36" height="16" fill="#e6a23a"/><rect x="134" y="192" width="36" height="16" fill="#3f8a4a"/><rect x="210" y="200" width="30" height="26" fill="#5c6f9a"/><rect x="86" y="180" width="160" height="34" rx="6" fill="#fff"/><text x="166" y="206" text-anchor="middle" font-size="23" fill="#c2400f" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">991명 승선 중</text>
+      <rect x="246" y="176" width="66" height="50" fill="#eef0ea"/><rect x="246" y="176" width="66" height="8" fill="#cdd2c9"/>
+      <rect x="252" y="190" width="54" height="8" rx="2" fill="#1c3a45"/><rect x="252" y="204" width="54" height="5" fill="#d5d9d0"/>
+      <rect x="266" y="156" width="34" height="20" fill="#eef0ea"/><rect x="270" y="162" width="26" height="6" rx="2" fill="#1c3a45"/>
+      <rect x="282" y="132" width="12" height="24" fill="#e0442a"/><rect x="282" y="132" width="12" height="5" fill="#13222a"/>
+      <!-- captain on bridge wing, waving -->
+      <rect x="236" y="170" width="16" height="4" fill="#cdd2c9"/>
+      <circle cx="244" cy="160" r="5" fill="#f2c9a0"/><path d="M238 157 h12 v-4 h-12z" fill="#fff"/><rect x="238" y="153" width="12" height="2" fill="#13222a"/>
+      <rect x="240" y="165" width="8" height="6" fill="#fff"/>
+      <path class="wave" d="M248 166 L258 158" stroke="#f2c9a0" stroke-width="3" stroke-linecap="round"/>
+      <!-- horn bubble -->
+      <g class="horn"><path d="M232 126 L284 136 L234 144Z" fill="#fff"/><ellipse cx="150" cy="128" rx="88" ry="30" fill="#fff"/><text x="150" y="142" text-anchor="middle" font-size="38" fill="#13222a" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">질문요~</text></g>
+     </g>
+     <!-- bottle with message -->
+     <g class="bottle"><rect x="398" y="244" width="112" height="46" rx="18" fill="#8fd1b9" opacity=".92"/><rect x="506" y="256" width="24" height="22" rx="4" fill="#8fd1b9" opacity=".92"/><rect x="528" y="258" width="14" height="18" rx="3" fill="#b07a3a"/><rect x="410" y="252" width="86" height="30" rx="4" fill="#fff6da" transform="rotate(-3 453 267)"/><text x="453" y="276" text-anchor="middle" font-size="26" fill="#c2400f" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif" transform="rotate(-3 453 267)">Q&amp;A</text><path d="M406 252 q30 -6 90 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".55"/></g>
+     <!-- fish -->
+     <g class="fish"><g transform="translate(30,284) scale(1.6)"><path d="M0 0 C6 -6 16 -6 20 0 C16 6 6 6 0 0Z" fill="#ff8a5c"/><path d="M0 0 L-7 -5 L-7 5Z" fill="#ff8a5c"/><circle cx="15" cy="-1" r="1.2" fill="#13222a"/></g></g>
+     <g class="wv1"><path d="M0 268 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#e3f6ff" stroke-width="2.4" fill="none" opacity=".55"/><path d="M0 298 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#bfe8ff" stroke-width="2" fill="none" opacity=".5"/></g>
+     <g class="fogd"><path d="M-40 180 C60 160 160 190 260 174 C360 158 440 188 640 168 L640 214 L-40 214Z" fill="#dfe9e6" opacity=".16"/><path d="M-40 300 C80 286 220 312 360 294 C460 284 540 300 640 292 L640 330 L-40 330Z" fill="#e8f0ee" opacity=".12"/></g>
+     <g class="fogf"><ellipse cx="60" cy="282" rx="210" ry="36" fill="url(#puff)" opacity=".45"/><ellipse cx="330" cy="300" rx="230" ry="34" fill="url(#puff)" opacity=".4"/><ellipse cx="640" cy="276" rx="190" ry="34" fill="url(#puff)" opacity=".4"/></g>
+     <g class="fogm"><ellipse cx="-60" cy="214" rx="180" ry="26" fill="url(#puff)" opacity=".5"/><ellipse cx="260" cy="226" rx="150" ry="22" fill="url(#puff)" opacity=".38"/></g>
+     <g font-size="25" fill="#0d3d66" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif" text-anchor="middle"><text class="kw k1" x="220" y="86">모르는 것을 알게 되고</text><text class="kw k2" x="220" y="86">가야 할 방향을 찾고</text><text class="kw k3" x="220" y="86">흔들릴 때 지침이 되는 곳</text></g>
+     <g class="bub"><rect x="292" y="-74" width="296" height="80" rx="22" fill="#fff"/><path d="M452 4 L468 16 L474 4Z" fill="#fff"/><text x="440" y="-38" text-anchor="middle" font-size="30" fill="#13222a" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">길 잃지 마세요,</text><text x="440" y="-2" text-anchor="middle" font-size="32" fill="#c2400f" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">답은 여기!</text></g>
+    </svg>
+   </div>
+  </div>
+    <p class="cap"><b>Seafog = 해무(海霧), 바다안개.</b> 앞이 보이지 않는 안개 속에서 배가 등대를 찾듯,<br>모르는 것은 여기서 알게 되고, 가야 할 방향과 지침을 얻을 수 있도록 길을 비춥니다.</p>
+   </div>
+   <div class="right">
+    <p class="lead">현직 항해사·기관사와 해양대·해사고·오션폴리텍 학생, 그리고 가족까지. 2022년 10월 19일 씨포그 오픈채팅이 열린 뒤 <b>1,516일</b> 동안 <b>약 3,700만 글자</b>의 이야기가 쌓였습니다. 그 대화 속에서 진짜 쓸모 있는 질문과 답만 골라 남겼습니다.</p>
+    <label for="q" class="sr">질문 검색</label>
+    <div class="sbox"><input id="q" type="search" placeholder="무엇이 궁금하세요? 예: 비과세, 실습선사, LNG, 로테이션" autocomplete="off"><button type="button" id="qgo" class="qgo">검색</button><div id="qdrop" class="qdrop" hidden></div></div>
+    <p class="hint">많이 찾는 말 <span id="hot" style="display:contents"></span></p>
+    <p class="join">여기 없는 질문은? <a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">오픈채팅에서 선후배에게 물어보기</a></p>
+   </div>
+  </div>
+  <p class="numh">지식창고 자원</p>
+  <div class="nums">
+   <div><b data-n="1516">1,516</b><span>일 동안 하루도 쉬지 않은 대화 (2022.10.19~)</span></div>
+   <div><b data-n="37000000" data-s="+">37,000,000+</b><span>글자의 이야기가 쌓임</span></div>
+   <div><b data-n="780000" data-s="+">780,000+</b><span>건의 메시지가 오감</span></div>
+   <div><b data-n="100000" data-s="+">100,000+</b><span>개의 물음표, 그리고 그만큼의 답</span></div>
+   <div><b data-n="3500" data-s="+">3,500+</b><span>명이 함께했습니다<em>오가신 분 포함 누적</em></span></div>
+   <div><b class="hot" id="nq" data-n="0">0</b><span>개의 완성된 답으로</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="how band">
+ <div class="wrap">
+  <h2 class="disp">3,700만 글자가 한 줄 답이 되기까지</h2>
+  <p>카더라는 바다에 흘려보냈습니다. 남은 것은 선배가 직접 겪고 말해 준 진짜 이야기뿐입니다.</p>
+  <div class="funnel" id="funnel">
+   <div class="step"><div class="lab"><b>원문 대화</b>1,516일, 3,500여 명</div><div class="bar" style="width:100%">780,000+ 메시지 · 3,700만+ 자</div></div>
+   <div class="step"><div class="lab"><b>정제</b>사진·이모티콘·입퇴장 제거, 익명화</div><div class="bar" style="width:92%">720,000+ 메시지</div></div>
+   <div class="step"><div class="lab"><b>정보 추출</b>AI 분석팀 12개, 47구간</div><div class="bar" style="width:46%">1,353개 질문과 답</div></div>
+   <div class="step"><div class="lab"><b>합치고 다듬기</b>같은 질문 묶기, 수치는 범위로</div><div class="bar last" style="width:24%" id="fbar">완성된 답</div></div>
+  </div>
+  <h3 class="disp promh">이 지식창고의 네 가지 약속</h3>
+  <div class="crew">
+   <div><b>한 줄 답 먼저</b><p>질문마다 핵심 답을 한 줄로 뽑았습니다. 바쁘면 그것만 읽어도 감이 옵니다.</p></div>
+   <div><b>여러 번 나온 이야기는 하나로</b><p>'대화 N회' 표시는 1년 동안 그만큼 자주 오간 고민이라는 뜻입니다. 여러 선배의 답을 한데 모았습니다.</p></div>
+   <div><b>의견이 갈리면 양쪽 다</b><p>'상충' 표시는 현직자들 사이에서도 생각이 다른 주제입니다. 한쪽만 고르지 않고 둘 다 적었습니다.</p></div>
+   <div><b>이름은 빼고 경험만</b><p>닉네임·연락처·회사 험담은 한 줄도 넣지 않았습니다. 남은 것은 바다에서 얻은 지혜뿐입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="vow band">
+ <div class="wrap">
+  <div><h2 class="disp">함께 묻고, 함께 답하고,<br>다 함께 성장합니다</h2><p style="margin-top:18px"><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">씨포그 오픈채팅 함께하기</a></p></div>
+  <p>후배의 질문은 선배가 자신을 돌아보게 하고, 선배의 경험은 후배의 길을 밝힙니다. 씨포그는 30여 명의 선후배 운영진과 함께하는 모든 분이 서로 주고받으며 같이 자라는 윈윈의 바다입니다. 누구 한 사람의 것이 아니라 모두가 힘을 모아 만든 이 지식창고가, 해기사를 꿈꾸는 학생부터 배 타는 가족을 기다리는 사람, 초임사관과 경력사관까지 모두에게 든든한 등대가 되기를 바랍니다.</p>
+ </div>
+</section>
+
+<section class="how band" style="background:var(--sky)">
+ <div class="wrap">
+  <h2 class="disp">이 지식창고는 함께 만들었습니다</h2>
+  <p>질문한 사람, 답한 사람, 방을 지켜 온 사람. 모두의 대화가 모여 하나의 지식창고가 되었습니다.</p>
+  <div class="road">
+   <div><b>30여 명</b><span>방을 함께 지켜 온 선후배 운영진</span></div>
+   <div><b>3,500여 명</b><span>그동안 함께해 주신 분들</span></div>
+   <div><b>2022.10.19</b><span>씨포그 오픈채팅 개설</span></div>
+   <div class="now"><b>2026.12</b><span>모두의 대화로 만든 지식창고 공개</span></div>
+  </div>
+ </div>
+</section>
+
+<nav class="aud band" aria-label="대상"><div class="wrap" id="aud"></div></nav>
+
+<main class="band">
+ <div class="wrap">
+  <div class="intro"><h2 class="disp" id="audh">누구세요? 맞춤 답을 골라 드립니다</h2><p id="audtxt"></p></div>
+  <div class="controls"><div class="chips" id="cats"></div></div>
+  <div class="row2">
+   <span class="count" id="count"></span>
+   <span>
+    <label for="nat" class="sr">성격</label>
+    <select id="nat"><option value="">성격 전체</option><option>경험담·의견</option><option>상충</option><option>확인 필요</option></select>
+    <label for="sort" class="sr">정렬</label>
+    <select id="sort"><option value="s">중요한 것부터</option><option value="d">최근 대화부터</option></select>
+   </span>
+  </div>
+  <section class="top" id="topsec"><h2>먼저 읽어 보세요 · 가장 많이 오간 고민</h2><div class="grid" id="top"></div></section>
+  <section class="list"><h2 id="listh">질문과 답</h2><div class="grid" id="list"></div><button class="more" id="more" type="button">더 보기</button></section>
+ </div>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div><h4>어떻게 만들었나</h4><p>카카오톡 오픈채팅 &#39;씨포그 해기사(해양대/해사고/오션폴리텍) 소통&amp;정보공유&#39;(2022.10.19 개설) 대화를 바탕으로, 정보가 오간 대화만 골라 독자별로 다시 썼습니다. <strong class="red">사진·첨부, 참여자 닉네임과 연락처, 특정 회사에 대한 평판성 발언은 넣지 않았습니다.</strong></p></div>
+  <div><h4>읽을 때 주의</h4><p>대부분 참여자 <strong class="red">개인의 경험담·의견이라 회사·시기마다 다를 수 있습니다.</strong> <b>확인 필요</b>는 규정·제도·금액·입시 기준이라 공식 자료(법령, 기관 공지, 모집요강, 회사 규정)로 꼭 확인하세요. <strong class="red">상충은 의견이 갈린 주제입니다.</strong></p></div>
+  <div><h4>더 묻고 싶다면</h4><p>Seafog 오픈채팅에 참여하여 선후배님께 물어보고 토론하세요.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">씨포그 오픈채팅 참여하기</a><p class="url">https://open.kakao.com/o/gF9jYnIe</p></div>
+  <div><h4>정리 기준일</h4><p><span id="upd"></span></p><p style="margin-top:10px;font-size:13px">더 나은 지식창고를 위해 방문 수와 검색어를 Google Analytics로 익명 집계합니다. 이름·연락처는 수집하지 않습니다.</p></div>
+ </div>
+</footer>
+
+<script>
+{
+const AUD=[
+ {k:'',h:'all',n:'전체',hd:'누구세요? 맞춤 답을 골라 드립니다',t:'위 탭에서 내 상황을 고르면 꼭 필요한 답만 모아 보여 드립니다. 바로 검색해도 좋습니다.'},
+ {k:'지망생',h:'aspirant',n:'지망생',hd:'바다를 꿈꾸는 학생에게',t:'어떤 학교로 가는지, 입시와 건강진단, 영어 준비, 배 타는 삶이 실제로 어떤지 현직 선배들의 말로 정리했습니다.'},
+ {k:'가족',h:'family',n:'가족',hd:'배 타는 가족을 기다리는 분께',t:'연락은 어떻게 되는지, 얼마나 떨어져 지내는지, 급여와 안전, 휴가 생활까지. 가족이 가장 궁금해하는 것을 쉬운 말로 모았습니다.'},
+ {k:'초임사관',h:'junior',n:'초임사관',hd:'첫 배에 오르는 실습생·초임사관에게',t:'취업과 면접, 승선 전 교육, 비자, 배 위 생활과 인간관계, 급여의 기본. 선배들이 "그때 알았으면 좋았을 것"을 정리했습니다.'},
+ {k:'경력사관',h:'senior',n:'경력사관',hd:'다음 항로를 고민하는 경력사관에게',t:'이직과 선종 전환, 급여 비교, 해외 송출, 특수선 자격, 육상 전직, 기술·검사 실무를 정리했습니다.'}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=[],aud='',cat='',page=30;
+const st={q:'',nat:'',sort:'s'};
+function hl(t){const e=esc(t);if(!st.q)return e;const ws=st.q.split(/\s+/).filter(Boolean).map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return ws.length?e.replace(new RegExp('('+ws.join('|')+')','gi'),'<mark>$1</mark>'):e}
+function nb(n){return n==='상충'?'<span class="tag n-c">상충</span>':n==='확인 필요'?'<span class="tag n-k">확인 필요</span>':'<span class="tag">경험담·의견</span>'}
+function card(x,hot){const w=st.q.toLowerCase().split(/\s+/)[0];const open=hot||(w&&x.a.toLowerCase().includes(w));return `<article id="c${x._i}"${hot?' class="hot"':''}><div class="meta"><span class="tag">${esc(x.cat)}</span>${nb(x.nature)}${x.n>1?`<span class="tag n-r">대화 ${x.n}회</span>`:''}</div><h3>${hl(x.q)}</h3><p class="short">${hl(x.short||'')}</p><details${open?' open':''}><summary>자세히</summary><p>${hl(x.a)}</p>${x._rel.length?`<div class="rel"><b>함께 보면 좋은 질문</b>${x._rel.map(r=>`<button type="button" data-q="${esc(r.topic)}">${esc(r.q)}</button>`).join('')}</div>`:''}</details><div class="foot">${esc(x.topic)} · ${esc(x.aud.join(', '))} · 대화 ${esc(x.dates.map(d=>d.slice(2).replace(/-/g,'.')).join(', '))}</div></article>`}
+function base(){return D.filter(x=>!aud||x.aud.includes(aud))}
+function filt(){
+ const ws=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+ let r=base().filter(x=>(!cat||x.cat===cat)&&(!st.nat||x.nature===st.nat)&&ws.every(w=>x._t.includes(w)));
+ r.sort(st.sort==='d'?(a,b)=>b._d.localeCompare(a._d):(a,b)=>b.score-a.score||(b.n||1)-(a.n||1)||b._d.localeCompare(a._d));
+ return r}
+function drawAud(){
+ $('aud').innerHTML=AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('');
+ const a=AUD.find(a=>a.k===aud);$('audh').textContent=a.hd;$('audtxt').textContent=a.t}
+function drawCats(){
+ const m={};base().forEach(x=>m[x.cat]=(m[x.cat]||0)+1);
+ const cs=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+ if(cat&&!m[cat])cat='';
+ $('cats').innerHTML=`<button type="button" data-c="" aria-pressed="${!cat}">모든 분류</button>`+cs.map(([c,n])=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<span>${n}</span></button>`).join('')}
+function draw(){
+ const r=filt();const plain=!st.q&&!cat&&!st.nat;
+ const top=plain?r.filter(x=>x.score>=3).sort((a,b)=>(b.n||1)-(a.n||1)).slice(0,6):[];
+ $('topsec').hidden=!top.length;
+ $('top').innerHTML=top.map(x=>card(x,1)).join('');
+ const ids=new Set(top);const rest=r.filter(x=>!ids.has(x));
+ $('listh').textContent=plain?'질문과 답 더 보기':'찾은 질문과 답';
+ $('list').innerHTML=rest.length?rest.slice(0,page).map(x=>card(x)).join(''):(top.length?'':'<p class="empty">맞는 질문이 없습니다. 검색어를 줄이거나 다른 분류를 골라 보세요.</p>');
+ $('more').hidden=rest.length<=page;
+ $('more').textContent=`더 보기 (${rest.length-page}개 남음)`;
+ $('count').innerHTML=`<b>${r.length}</b>개 질문`;trackQ()}
+let _tq,_lq='';function trackQ(){clearTimeout(_tq);const t=st.q;if(t.length<2||t===_lq)return;_tq=setTimeout(()=>{_lq=t;gtag('event','view_search_results',{search_term:t.slice(0,60),results:filt().length})},1500)}
+function setAud(k,push){if(push)gtag('event','select_content',{content_type:'audience',item_id:AUD.find(a=>a.k===k).h});aud=k;cat='';page=30;drawAud();drawCats();draw();if(push){const h=AUD.find(a=>a.k===k).h;history.replaceState(null,'',h==='all'?location.pathname:'#'+h)}}
+function fromHash(){const h=location.hash.slice(1);const a=AUD.find(x=>x.h===h);setAud(a?a.k:'',false)}
+function countUp(){
+ const els=[...document.querySelectorAll('.nums b[data-n]')];
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const t0=performance.now(),dur=1600;
+ function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;els.forEach(b=>{b.textContent=Math.round(+b.dataset.n*(still?1:e)).toLocaleString()+(p>=1||still?(b.dataset.s||''):'')});if(p<1&&!still)requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)}
+$('aud').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setAud(b.dataset.k,true);document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;page=30;drawCats();draw()}});
+function drop(){const d=$('qdrop');if(!st.q){d.hidden=true;return}const r=filt();d.innerHTML=r.length?r.slice(0,6).map(x=>`<button type="button" data-i="${x._i}">${hl(x.q)}</button>`).join('')+`<button type="button" class="all">찾은 질문 ${r.length}개 모두 보기 ↓</button>`:'<p>맞는 질문이 없습니다. 검색어를 줄이거나 다른 말로 찾아 보세요.</p>';d.hidden=false}
+function toRes(){requestAnimationFrame(()=>$('listh').scrollIntoView({behavior:'smooth',block:'start'}))}
+function goRes(i){$('qdrop').hidden=true;$('q').blur();if(i==null){toRes();return}requestAnimationFrame(()=>{const el=$('c'+i);if(!el){toRes();return}const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')})}
+$('q').addEventListener('input',e=>{st.q=e.target.value.trim();page=30;draw();drop()});
+$('q').addEventListener('focus',drop);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){st.q=e.target.value.trim();draw();goRes()}else if(e.key==='Escape')$('qdrop').hidden=true});
+$('qgo').addEventListener('click',()=>{st.q=$('q').value.trim();page=30;draw();goRes()});
+$('qdrop').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goRes(b.dataset.i==null?null:b.dataset.i)});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('qdrop').hidden=true});
+$('nat').addEventListener('change',e=>{st.nat=e.target.value;page=30;draw()});
+$('sort').addEventListener('change',e=>{st.sort=e.target.value;draw()});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.rel button');if(b){const t=b.dataset.q;$('q').value=t;st.q=t;cat='';page=30;drawCats();draw();toRes()}});
+$('more').addEventListener('click',()=>{page+=30;draw()});
+$('hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;st.q=b.textContent;page=30;draw();toRes()}});
+document.querySelector('main').addEventListener('click',e=>{const sm=e.target.closest('summary');if(sm&&!sm.parentElement.open){const h=sm.closest('article').querySelector('h3');gtag('event','select_content',{content_type:'question',item_id:h.textContent.slice(0,90)})}});
+window.addEventListener('hashchange',fromHash);
+function boot(data){
+ D=data.items.map((x,i)=>({...x,_i:i,_t:(x.q+' '+(x.short||'')+' '+x.a+' '+x.topic+' '+x.cat).toLowerCase(),_d:(x.dates||[]).slice().sort().pop()||''}));
+ const bg=s=>{s=s.replace(/[\s?·,.]/g,'');const r=new Set();for(let i=0;i<s.length-1;i++)r.add(s.slice(i,i+2));return r};
+ const G=D.map(x=>bg(x.topic+x.q+x.short));
+ D.forEach((x,i)=>{x._rel=D.map((y,j)=>{if(i===j)return[0,y];let n=0;for(const g of G[i])if(G[j].has(g))n++;return[n/(G[i].size+G[j].size-n),y]}).filter(p=>p[0]>.12).sort((a,b)=>b[0]-a[0]).slice(0,3).map(p=>p[1])});
+ const m=data.meta;
+ $('nq').dataset.n=D.length;
+ $('fbar').textContent=D.length.toLocaleString()+'개 완성된 답';
+ $('upd').textContent=m.updated;
+ $('hot').innerHTML=(m.hot||[]).map(w=>`<button type="button">${esc(w)}</button>`).join('');
+ countUp();
+ fromHash()}
+fetch('data.json').then(r=>r.json()).then(boot).catch(()=>{countUp();$('list').innerHTML='<p class="empty">자료를 불러오지 못했습니다. 새로고침해 보세요.</p>'});
+}
+</script>
+</body>
+</html>
