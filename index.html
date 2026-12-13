@@ -82,6 +82,7 @@ footer .red{color:#d92d20}
 .nums span{font-size:14px;color:#3b5670}
 .nums em{font-style:normal;font-size:12px;color:var(--mute);margin-left:4px}
 .numh{margin:24px 0 -6px;font-size:16px;font-weight:700;color:var(--sea)}
+.hero .numh{margin:0 0 10px}.hero .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}.hero .nums div{padding:14px 14px 12px}.hero .nums b{font-size:clamp(20px,2.1vw,30px)}.hero .nums span{font-size:13px}
 .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0;margin:8px 0 30px;position:relative}
 .road div{position:relative;padding:22px 12px 0 0;border-top:3px solid var(--sea)}
 .road div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--sea)}
@@ -308,19 +309,16 @@ footer p{margin:0}
     <p class="cap"><b>Seafog = 해무(海霧), 바다안개.</b> 앞이 보이지 않는 안개 속에서 배가 등대를 찾듯,<br>모르는 것은 여기서 알게 되고, 가야 할 방향과 지침을 얻을 수 있도록 길을 비춥니다.</p>
    </div>
    <div class="right">
-    <p class="lead">현직 항해사·기관사와 해양대·해사고·오션폴리텍 학생, 그리고 가족까지. 2022년 10월 19일 씨포그 오픈채팅이 열린 뒤 <b>1,516일</b> 동안 <b>약 3,700만 글자</b>의 이야기가 쌓였습니다. 그 대화 속에서 진짜 쓸모 있는 질문과 답만 골라 남겼습니다.</p>
-    <button type="button" class="fakeq" id="fakeq" aria-label="질문 검색하러 가기"><i>무엇이 궁금하세요? 예: 비과세, 실습선사, LNG, 로테이션</i><b>검색</b></button>
-    <p class="join">여기 없는 질문은? <a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">오픈채팅에서 선후배에게 물어보기</a></p>
+    <p class="numh">지식창고 자원</p>
+    <div class="nums">
+     <div><b data-n="1516">1,516</b><span>일 동안 하루도 쉬지 않은 대화 (2022.10.19~)</span></div>
+     <div><b data-n="37000000" data-s="+">37,000,000+</b><span>글자의 이야기가 쌓임</span></div>
+     <div><b data-n="3780000" data-s="+">3,780,000+</b><span>건의 메시지가 오감</span></div>
+     <div><b data-n="100000" data-s="+">100,000+</b><span>개의 물음표, 그리고 그만큼의 답</span></div>
+     <div><b data-n="3500" data-s="+">3,500+</b><span>명이 함께했습니다<em>오가신 분 포함 누적</em></span></div>
+     <div><b class="hot" id="nq" data-n="0">0</b><span>개의 완성된 답으로</span></div>
+    </div>
    </div>
-  </div>
-  <p class="numh">지식창고 자원</p>
-  <div class="nums">
-   <div><b data-n="1516">1,516</b><span>일 동안 하루도 쉬지 않은 대화 (2022.10.19~)</span></div>
-   <div><b data-n="37000000" data-s="+">37,000,000+</b><span>글자의 이야기가 쌓임</span></div>
-   <div><b data-n="780000" data-s="+">780,000+</b><span>건의 메시지가 오감</span></div>
-   <div><b data-n="100000" data-s="+">100,000+</b><span>개의 물음표, 그리고 그만큼의 답</span></div>
-   <div><b data-n="3500" data-s="+">3,500+</b><span>명이 함께했습니다<em>오가신 분 포함 누적</em></span></div>
-   <div><b class="hot" id="nq" data-n="0">0</b><span>개의 완성된 답으로</span></div>
   </div>
  </div>
 </header>
@@ -433,7 +431,6 @@ $('more').addEventListener('click',()=>{const k=page;page+=30;draw();const el=$(
 $('count').addEventListener('click',e=>{if(e.target.id==='qclr'){$('q').value='';st.q='';page=30;drawCats();draw()}});
 $('hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;st.q=b.textContent;page=30;drawCats();draw();toRes()}});
 document.querySelector('main').addEventListener('click',e=>{const sm=e.target.closest('summary');if(sm&&!sm.parentElement.open){const h=sm.closest('article').querySelector('h3');gtag('event','select_content',{content_type:'question',item_id:h.textContent.slice(0,90)})}});
-$('fakeq').addEventListener('click',()=>{document.querySelector('.tsearch').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('q').focus({preventScroll:true}),700)});
 {const tt=$('totop');const tog=()=>tt.classList.toggle('on',scrollY>600);addEventListener('scroll',tog,{passive:true});tog();tt.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'})})}
 window.addEventListener('hashchange',fromHash);
 function boot(data){
