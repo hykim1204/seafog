@@ -115,6 +115,7 @@ footer .red{color:#d92d20}
 /* audience nav */
 nav.aud{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(21,114,201,.12)}
 nav.aud .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.aud .audlab{flex:none;align-self:center;font-size:15px;font-weight:700;color:var(--buoy-ink);margin-right:4px;white-space:nowrap}
 nav.aud button{flex:none;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cfe3f2;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
 nav.aud button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
 nav.aud button span{opacity:.75;margin-left:4px;font-size:13px}
@@ -385,7 +386,7 @@ function filt(){
  r.sort(st.sort==='d'?(a,b)=>b._d.localeCompare(a._d):(a,b)=>b.score-a.score||(b.n||1)-(a.n||1)||b._d.localeCompare(a._d));
  return r}
 function drawAud(){
- $('aud').innerHTML=AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('');
+ $('aud').innerHTML='<span class="audlab">내 상황을 골라 보세요 →</span>'+AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('');
  const a=AUD.find(a=>a.k===aud);$('audh').textContent=a.hd;$('audtxt').textContent=a.t}
 function drawCats(){
  const ws=st.q.toLowerCase().split(/\s+/).filter(Boolean);const m={};base().filter(x=>(!st.nat||x.nature===st.nat)&&ws.every(w=>x._t.includes(w))).forEach(x=>m[x.cat]=(m[x.cat]||0)+1);
