@@ -144,7 +144,8 @@ details[open] summary{margin-bottom:6px}
 article .foot{margin-top:10px;font-size:13px;color:var(--mute)}
 article.hot{border-color:var(--buoy);border-width:2px}
 .list .grid{grid-template-columns:minmax(0,1fr)}
-.more{display:block;margin:18px auto 0;font:inherit;font-size:16px;padding:12px 24px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:48px;cursor:pointer}
+.qclr{font:inherit;font-size:14px;margin-left:6px;border:1px solid #cfe3f2;background:#fff;border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer;color:var(--ink)}
+.more{overflow-anchor:none;display:block;margin:18px auto 0;font:inherit;font-size:16px;padding:12px 24px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:48px;cursor:pointer}
 .empty{padding:30px 0;color:var(--mute)}
 mark{background:#ffe58a;color:#0d2b45;border-radius:3px;padding:0 1px}
 footer{background:#e3f4ff;color:#3b5670;font-size:15px}
@@ -380,7 +381,7 @@ function drawAud(){
  $('aud').innerHTML=AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('');
  const a=AUD.find(a=>a.k===aud);$('audh').textContent=a.hd;$('audtxt').textContent=a.t}
 function drawCats(){
- const m={};base().forEach(x=>m[x.cat]=(m[x.cat]||0)+1);
+ const ws=st.q.toLowerCase().split(/\s+/).filter(Boolean);const m={};base().filter(x=>(!st.nat||x.nature===st.nat)&&ws.every(w=>x._t.includes(w))).forEach(x=>m[x.cat]=(m[x.cat]||0)+1);
  const cs=Object.entries(m).sort((a,b)=>b[1]-a[1]);
  if(cat&&!m[cat])cat='';
  $('cats').innerHTML=`<button type="button" data-c="" aria-pressed="${!cat}">모든 분류</button>`+cs.map(([c,n])=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<span>${n}</span></button>`).join('')}
@@ -393,8 +394,8 @@ function draw(){
  $('listh').textContent=plain?'질문과 답 더 보기':'찾은 질문과 답';
  $('list').innerHTML=rest.length?rest.slice(0,page).map(x=>card(x)).join(''):(top.length?'':'<p class="empty">맞는 질문이 없습니다. 검색어를 줄이거나 다른 분류를 골라 보세요.</p>');
  $('more').hidden=rest.length<=page;
- $('more').textContent=`더 보기 (${rest.length-page}개 남음)`;
- $('count').innerHTML=`<b>${r.length}</b>개 질문`;trackQ()}
+ $('more').textContent=`${Math.min(30,rest.length-page)}개 더 보기 (남은 질문 ${rest.length-page}개)`;
+ $('count').innerHTML=`<b>${r.length}</b>개 질문`+(st.q?` · 검색어 ‘${esc(st.q)}’ <button type="button" class="qclr" id="qclr">검색어 지우기</button>`:'');trackQ()}
 let _tq,_lq='';function trackQ(){clearTimeout(_tq);const t=st.q;if(t.length<2||t===_lq)return;_tq=setTimeout(()=>{_lq=t;gtag('event','view_search_results',{search_term:t.slice(0,60),results:filt().length})},1500)}
 function setAud(k,push){if(push)gtag('event','select_content',{content_type:'audience',item_id:AUD.find(a=>a.k===k).h});aud=k;cat='';page=30;drawAud();drawCats();draw();if(push){const h=AUD.find(a=>a.k===k).h;history.replaceState(null,'',h==='all'?location.pathname:'#'+h)}}
 function fromHash(){const h=location.hash.slice(1);const a=AUD.find(x=>x.h===h);setAud(a?a.k:'',false)}
@@ -405,11 +406,11 @@ function countUp(){
  function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;els.forEach(b=>{b.textContent=Math.round(+b.dataset.n*(still?1:e)).toLocaleString()+(p>=1||still?(b.dataset.s||''):'')});if(p<1&&!still)requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
 $('aud').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setAud(b.dataset.k,true);document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'})}});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;page=30;drawCats();draw()}});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;page=30;drawCats();draw();toRes()}});
 function drop(){const d=$('qdrop');if(!st.q){d.hidden=true;return}const r=filt();d.innerHTML=r.length?r.slice(0,6).map(x=>`<button type="button" data-i="${x._i}">${hl(x.q)}</button>`).join('')+`<button type="button" class="all">찾은 질문 ${r.length}개 모두 보기 ↓</button>`:'<p>맞는 질문이 없습니다. 검색어를 줄이거나 다른 말로 찾아 보세요.</p>';d.hidden=false}
 function toRes(){requestAnimationFrame(()=>$('listh').scrollIntoView({behavior:'smooth',block:'start'}))}
 function goRes(i){$('qdrop').hidden=true;$('q').blur();if(i==null){toRes();return}requestAnimationFrame(()=>{const el=$('c'+i);if(!el){toRes();return}const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')})}
-$('q').addEventListener('input',e=>{st.q=e.target.value.trim();page=30;draw();drop()});
+$('q').addEventListener('input',e=>{st.q=e.target.value.trim();page=30;drawCats();draw();drop()});
 $('q').addEventListener('focus',drop);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){st.q=e.target.value.trim();draw();goRes()}else if(e.key==='Escape')$('qdrop').hidden=true});
 $('qgo').addEventListener('click',()=>{st.q=$('q').value.trim();page=30;draw();goRes()});
@@ -418,8 +419,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('qdrop').h
 $('nat').addEventListener('change',e=>{st.nat=e.target.value;page=30;draw()});
 $('sort').addEventListener('change',e=>{st.sort=e.target.value;draw()});
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.rel button');if(b){const t=b.dataset.q;$('q').value=t;st.q=t;cat='';page=30;drawCats();draw();toRes()}});
-$('more').addEventListener('click',()=>{page+=30;draw()});
-$('hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;st.q=b.textContent;page=30;draw();toRes()}});
+$('more').addEventListener('click',()=>{const k=page;page+=30;draw();const el=$('list').children[k];if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash')}});
+$('count').addEventListener('click',e=>{if(e.target.id==='qclr'){$('q').value='';st.q='';page=30;drawCats();draw()}});
+$('hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;st.q=b.textContent;page=30;drawCats();draw();toRes()}});
 document.querySelector('main').addEventListener('click',e=>{const sm=e.target.closest('summary');if(sm&&!sm.parentElement.open){const h=sm.closest('article').querySelector('h3');gtag('event','select_content',{content_type:'question',item_id:h.textContent.slice(0,90)})}});
 window.addEventListener('hashchange',fromHash);
 function boot(data){
