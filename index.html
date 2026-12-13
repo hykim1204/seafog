@@ -119,6 +119,11 @@ nav.aud .audlab{flex:none;align-self:center;font-size:15px;font-weight:700;color
 nav.aud button{flex:none;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cfe3f2;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
 nav.aud button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
 nav.aud button span{opacity:.75;margin-left:4px;font-size:13px}
+@media(max-width:640px){nav.aud .wrap{flex-wrap:wrap;overflow:visible;gap:5px;padding-block:8px}nav.aud .audlab{width:100%;font-size:13px;margin:0}nav.aud button{flex:1 1 0;min-width:0;padding:5px 2px;font-size:13px;min-height:46px;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}nav.aud button span{margin:0;font-size:11px}.intro,#listh,article{scroll-margin-top:118px}.tsearch{scroll-margin-top:130px}}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;width:54px;height:54px;border-radius:50%;border:0;background:var(--sea);color:#fff;font:inherit;font-size:12px;font-weight:700;line-height:1.1;box-shadow:0 6px 18px rgba(13,43,69,.3);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop b{font-size:20px;line-height:1}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:#0f5fa8}
 .intro{padding-block:24px 6px}
 .intro h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px;line-height:1.15}
 .intro p{margin:0;font-size:17px;max-width:60em;color:var(--mute)}
@@ -363,6 +368,7 @@ footer p{margin:0}
   <div><h4>더 묻고 싶다면</h4><p>Seafog 오픈채팅에 참여하여 선후배님께 물어보고 토론하세요.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">씨포그 오픈채팅 참여하기</a><p class="url">https://open.kakao.com/o/gF9jYnIe</p></div>
  </div>
 </footer>
+<button type="button" class="totop" id="totop" aria-label="맨 위로 이동"><b>↑</b>맨 위</button>
 
 <script>
 {
@@ -432,6 +438,7 @@ $('count').addEventListener('click',e=>{if(e.target.id==='qclr'){$('q').value=''
 $('hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;st.q=b.textContent;page=30;drawCats();draw();toRes()}});
 document.querySelector('main').addEventListener('click',e=>{const sm=e.target.closest('summary');if(sm&&!sm.parentElement.open){const h=sm.closest('article').querySelector('h3');gtag('event','select_content',{content_type:'question',item_id:h.textContent.slice(0,90)})}});
 $('fakeq').addEventListener('click',()=>{document.querySelector('.tsearch').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('q').focus({preventScroll:true}),700)});
+{const tt=$('totop');const tog=()=>tt.classList.toggle('on',scrollY>600);addEventListener('scroll',tog,{passive:true});tog();tt.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'})})}
 window.addEventListener('hashchange',fromHash);
 function boot(data){
  D=data.items.map((x,i)=>({...x,_i:i,_t:(x.q+' '+(x.short||'')+' '+x.a+' '+x.topic+' '+x.cat).toLowerCase(),_d:(x.dates||[]).slice().sort().pop()||''}));
