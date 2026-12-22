@@ -219,7 +219,7 @@ footer p{margin:0}
    <span class="count" id="count"></span>
    <span>
     <label for="nat" class="sr">성격</label>
-    <select id="nat"><option value="">성격 전체</option><option>경험담·의견</option><option>상충</option><option>확인 필요</option></select>
+    <select id="nat"><option value="">성격 전체</option><option>경험담·의견</option><option>상충</option><option>확인 필요</option><option>공식 자료</option></select>
     <label for="sort" class="sr">정렬</label>
     <select id="sort"><option value="s">중요한 것부터</option><option value="d">최근 대화부터</option></select>
    </span>
@@ -234,7 +234,7 @@ footer p{margin:0}
  <div class="wrap">
   <div class="notice">
   <div><h4>어떻게 만들었나</h4><p>카카오톡 오픈채팅 &#39;씨포그 해기사(해양대/해사고/오션폴리텍) 소통&amp;정보공유&#39;(2022.10.19 개설) 대화를 바탕으로, 정보가 오간 대화만 골라 독자별로 다시 썼습니다. <strong class="red">사진·첨부, 참여자 닉네임과 연락처, 특정 회사에 대한 평판성 발언은 넣지 않았습니다.</strong></p></div>
-  <div><h4>읽을 때 주의</h4><p>대부분 참여자 <strong class="red">개인의 경험담·의견이라 회사·시기마다 다를 수 있습니다.</strong> <b>확인 필요</b>는 규정·제도·금액·입시 기준이라 공식 자료(법령, 기관 공지, 모집요강, 회사 규정)로 꼭 확인하세요. <strong class="red">상충은 의견이 갈린 주제입니다.</strong></p></div>
+  <div><h4>읽을 때 주의</h4><p>대부분 참여자 <strong class="red">개인의 경험담·의견이라 회사·시기마다 다를 수 있습니다.</strong> <b>확인 필요</b>는 규정·제도·금액·입시 기준이라 공식 자료(법령, 기관 공지, 모집요강, 회사 규정)로 꼭 확인하세요. <strong class="red">상충은 의견이 갈린 주제입니다.</strong> <b>공식 자료</b>는 법령과 기관 자료로 새로 쓴 답입니다.</p></div>
   <div><h4>더 묻고 싶다면</h4><p>Seafog 오픈채팅에 참여하여 선후배님께 물어보고 토론하세요.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">씨포그 오픈채팅 참여하기</a><p class="url">https://open.kakao.com/o/gF9jYnIe</p></div>
   </div>
   <div class="titleb">
@@ -357,7 +357,7 @@ footer p{margin:0}
 <footer class="band">
  <div class="wrap">
   <div><h4>어떻게 만들었나</h4><p>카카오톡 오픈채팅 &#39;씨포그 해기사(해양대/해사고/오션폴리텍) 소통&amp;정보공유&#39;(2022.10.19 개설) 대화를 바탕으로, 정보가 오간 대화만 골라 독자별로 다시 썼습니다. <strong class="red">사진·첨부, 참여자 닉네임과 연락처, 특정 회사에 대한 평판성 발언은 넣지 않았습니다.</strong></p></div>
-  <div><h4>읽을 때 주의</h4><p>대부분 참여자 <strong class="red">개인의 경험담·의견이라 회사·시기마다 다를 수 있습니다.</strong> <b>확인 필요</b>는 규정·제도·금액·입시 기준이라 공식 자료(법령, 기관 공지, 모집요강, 회사 규정)로 꼭 확인하세요. <strong class="red">상충은 의견이 갈린 주제입니다.</strong></p></div>
+  <div><h4>읽을 때 주의</h4><p>대부분 참여자 <strong class="red">개인의 경험담·의견이라 회사·시기마다 다를 수 있습니다.</strong> <b>확인 필요</b>는 규정·제도·금액·입시 기준이라 공식 자료(법령, 기관 공지, 모집요강, 회사 규정)로 꼭 확인하세요. <strong class="red">상충은 의견이 갈린 주제입니다.</strong> <b>공식 자료</b>는 법령과 기관 자료로 새로 쓴 답입니다.</p></div>
   <div><h4>더 묻고 싶다면</h4><p>Seafog 오픈채팅에 참여하여 선후배님께 물어보고 토론하세요.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">씨포그 오픈채팅 참여하기</a><p class="url">https://open.kakao.com/o/gF9jYnIe</p></div>
  </div>
 </footer>
@@ -376,8 +376,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D=[],aud='',cat='',page=30;
 const st={q:'',nat:'',sort:'s'};
 function hl(t){const e=esc(t);if(!st.q)return e;const ws=st.q.split(/\s+/).filter(Boolean).map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return ws.length?e.replace(new RegExp('('+ws.join('|')+')','gi'),'<mark>$1</mark>'):e}
-function nb(n){return n==='상충'?'<span class="tag n-c">상충</span>':n==='확인 필요'?'<span class="tag n-k">확인 필요</span>':'<span class="tag">경험담·의견</span>'}
-function card(x,hot){const w=st.q.toLowerCase().split(/\s+/)[0];const open=hot||(w&&x.a.toLowerCase().includes(w));return `<article id="c${x._i}"${hot?' class="hot"':''}><div class="meta"><span class="tag">${esc(x.cat)}</span>${nb(x.nature)}${x.n>1?`<span class="tag n-r">대화 ${x.n}회</span>`:''}</div><h3>${hl(x.q)}</h3><p class="short">${hl(x.short||'')}</p><details${open?' open':''}><summary>자세히</summary><p>${hl(x.a)}</p>${x._rel.length?`<div class="rel"><b>함께 보면 좋은 질문</b>${x._rel.map(r=>`<button type="button" data-q="${esc(r.topic)}">${esc(r.q)}</button>`).join('')}</div>`:''}</details><div class="foot">${esc(x.topic)} · ${esc(x.aud.join(', '))}</div></article>`}
+function nb(n){return n==='공식 자료'?'<span class="tag n-k">공식 자료</span>':n==='상충'?'<span class="tag n-c">상충</span>':n==='확인 필요'?'<span class="tag n-k">확인 필요</span>':'<span class="tag">경험담·의견</span>'}
+function card(x,hot){const w=st.q.toLowerCase().split(/\s+/)[0];const open=hot||(w&&x.a.toLowerCase().includes(w));return `<article id="c${x._i}"${hot?' class="hot"':''}><div class="meta"><span class="tag">${esc(x.cat)}</span>${nb(x.nature)}${x.n>1?`<span class="tag n-r">대화 ${x.n}회</span>`:''}</div><h3>${hl(x.q)}</h3><p class="short">${hl(x.short||'')}</p><details${open?' open':''}><summary>자세히</summary><p style="white-space:pre-line">${hl(x.a)}</p>${x._rel.length?`<div class="rel"><b>함께 보면 좋은 질문</b>${x._rel.map(r=>`<button type="button" data-q="${esc(r.topic)}">${esc(r.q)}</button>`).join('')}</div>`:''}</details><div class="foot">${esc(x.topic)} · ${esc(x.aud.join(', '))}</div></article>`}
 function base(){return D.filter(x=>!aud||x.aud.includes(aud))}
 function filt(){
  const ws=st.q.toLowerCase().split(/\s+/).filter(Boolean);
