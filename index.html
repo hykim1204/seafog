@@ -100,6 +100,8 @@ nav.aud a.dl:hover{background:#b93a1f}
 .guide img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 12px 30px rgba(13,43,69,.28)}
 .guide h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 8px}.guide p{margin:0 0 10px;font-size:17px;max-width:44em}
 .guide .get{display:inline-flex;align-items:center;background:var(--buoy-ink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border-radius:12px;padding:12px 22px;min-height:52px;margin:6px 0 10px}.guide .get:hover{background:#b93a1f}
+.guide .get.en{background:var(--ink);margin-left:6px}.guide .get.en:hover{background:#1c4468}
+@media(max-width:480px){.guide .get{display:flex;justify-content:center;margin:6px 0}.guide .get.en{margin:0 0 12px}}
 .guide small{display:block;font-size:14px;color:#3b5670}
 @media(max-width:640px){.guide{scroll-margin-top:112px}.guide .wrap{grid-template-columns:minmax(0,1fr)}.guide img{width:150px}}
 /* counters */
@@ -266,8 +268,9 @@ footer p{margin:0}
   <div>
    <h2 class="disp">첫 승선준비, 한 권으로 받아 가세요</h2>
    <p>진로 고민부터 첫 월급까지, 선배들이 알려 드립니다. 질문과 답 94개, 만화, 장마다 쓰는 점검표를 담았습니다.</p>
-   <a class="get" href="https://hykim1204.github.io/seafog/Seafog_first_boarding_guide.pdf" target="_blank" rel="noopener">첫 승선준비 다운로드 (PDF)</a>
-   <small>무료 · 133쪽 · 약 3MB · 개정 2판(2026년 12월). 법과 금액은 바뀌니 신청하거나 계약하기 전에 다시 확인하세요.</small>
+   <a class="get" href="https://hykim1204.github.io/seafog/Seafog_first_boarding_guide.pdf" target="_blank" rel="noopener">국문판 다운로드 (PDF)</a>
+   <a class="get en" href="https://hykim1204.github.io/seafog/Seafog_first_boarding_guide_EN.pdf" target="_blank" rel="noopener" lang="en">English edition (PDF)</a>
+   <small>무료 · 국문판과 영문판 각 133쪽 · 약 3MB · 2026년 12월판. 법과 금액은 바뀌니 신청하거나 계약하기 전에 다시 확인하세요.</small>
   </div>
  </div>
 </section>
@@ -311,7 +314,7 @@ footer p{margin:0}
      <path d="M452 88 L470 74 L488 88Z" fill="#13222a"/><rect x="452" y="102" width="36" height="4" fill="#13222a"/>
      <g class="fogb"><ellipse cx="120" cy="170" rx="170" ry="42" fill="url(#puff)" opacity=".55"/><ellipse cx="380" cy="190" rx="200" ry="38" fill="url(#puff)" opacity=".5"/><ellipse cx="620" cy="160" rx="160" ry="40" fill="url(#puff)" opacity=".45"/></g>
      <!-- gull -->
-     <g class="gull"><g transform="translate(0,22)"><path d="M-4 2 L-30 16" stroke="#3b5670" stroke-width="1.6"/><rect x="-392" y="-4" width="362" height="46" rx="6" fill="#1572c9"/><path d="M-392 -4 l-16 23 l16 23z" fill="#1572c9"/><text x="-211" y="29" text-anchor="middle" font-size="30" fill="#fff" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">991명이 함께 항해 중!</text><path class="wing" d="M0 0 C6 -8 12 -8 16 0" stroke="#3b5670" stroke-width="2.4" fill="none"/><path class="wing" d="M16 0 C20 -8 26 -8 32 0" stroke="#3b5670" stroke-width="2.4" fill="none"/></g></g>
+     <g class="gull"><g transform="translate(0,22)"><path d="M-4 2 L-30 16" stroke="#3b5670" stroke-width="1.6"/><rect x="-392" y="-4" width="362" height="46" rx="6" fill="#1572c9"/><path d="M-392 -4 l-16 23 l16 23z" fill="#1572c9"/><text x="-211" y="29" text-anchor="middle" font-size="30" fill="#fff" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">1,000명이 함께 항해 중!</text><path class="wing" d="M0 0 C6 -8 12 -8 16 0" stroke="#3b5670" stroke-width="2.4" fill="none"/><path class="wing" d="M16 0 C20 -8 26 -8 32 0" stroke="#3b5670" stroke-width="2.4" fill="none"/></g></g>
      <!-- sea -->
      <rect y="214" width="600" height="116" fill="url(#sea)"/>
      <path d="M470 222 L452 330 L500 330Z" fill="#ffd76a" opacity=".12"/>
@@ -322,7 +325,7 @@ footer p{margin:0}
       <path d="M62 226 L336 226 L316 262 L86 262Z" fill="url(#hull)"/>
       <path d="M62 226 L336 226 L332 235 L66 235Z" fill="#c8372b"/>
       <text x="100" y="257" font-size="22" fill="#e6eeec" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif" letter-spacing="2">SEAFOG</text>
-      <rect x="96" y="208" width="36" height="18" fill="#2b7d8c"/><rect x="134" y="208" width="36" height="18" fill="#e6a23a"/><rect x="172" y="208" width="36" height="18" fill="#2b7d8c"/><rect x="96" y="192" width="36" height="16" fill="#a8463a"/><rect x="172" y="192" width="36" height="16" fill="#e6a23a"/><rect x="134" y="192" width="36" height="16" fill="#3f8a4a"/><rect x="210" y="200" width="30" height="26" fill="#5c6f9a"/><rect x="86" y="180" width="160" height="34" rx="6" fill="#fff"/><text x="166" y="206" text-anchor="middle" font-size="23" fill="#c2400f" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">991명 승선 중</text>
+      <rect x="96" y="208" width="36" height="18" fill="#2b7d8c"/><rect x="134" y="208" width="36" height="18" fill="#e6a23a"/><rect x="172" y="208" width="36" height="18" fill="#2b7d8c"/><rect x="96" y="192" width="36" height="16" fill="#a8463a"/><rect x="172" y="192" width="36" height="16" fill="#e6a23a"/><rect x="134" y="192" width="36" height="16" fill="#3f8a4a"/><rect x="210" y="200" width="30" height="26" fill="#5c6f9a"/><rect x="86" y="180" width="160" height="34" rx="6" fill="#fff"/><text x="166" y="205" text-anchor="middle" font-size="20" fill="#c2400f" font-family="Black Han Sans,IBM Plex Sans KR,sans-serif">1,000명 승선 중</text>
       <rect x="246" y="176" width="66" height="50" fill="#eef0ea"/><rect x="246" y="176" width="66" height="8" fill="#cdd2c9"/>
       <rect x="252" y="190" width="54" height="8" rx="2" fill="#1c3a45"/><rect x="252" y="204" width="54" height="5" fill="#d5d9d0"/>
       <rect x="266" y="156" width="34" height="20" fill="#eef0ea"/><rect x="270" y="162" width="26" height="6" rx="2" fill="#1c3a45"/>
@@ -389,7 +392,7 @@ footer p{margin:0}
   <h2 class="disp">2027년, 함께 항해할 동료를 기다립니다</h2>
   <p class="say">한 사람이 더 오면 질문이 하나 늘고, 답해 줄 선배도 한 명 늘어납니다. 지망생도, 가족도, 현직 선후배도 모두 환영합니다.</p>
   <div class="goals">
-   <div><h3>오픈채팅</h3><div class="to"><span>지금 991명, 2027년에는</span><b>2,000명</b></div><p>혼자 고민하던 질문을 편하게 꺼내 놓으세요. 먼저 겪어 본 선후배가 함께 답을 찾습니다. 함께할수록 더 성장합니다.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">오픈채팅에서 함께 묻고 답하기</a></div>
+   <div><h3>오픈채팅</h3><div class="to"><span>지금 1,000명, 2027년에는</span><b>2,000명</b></div><p>혼자 고민하던 질문을 편하게 꺼내 놓으세요. 먼저 겪어 본 선후배가 함께 답을 찾습니다. 함께할수록 더 성장합니다.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">오픈채팅에서 함께 묻고 답하기</a></div>
    <div><h3>인스타그램 @seafog84</h3><div class="to"><span>지금 1,390명, 2027년에는</span><b>10,000명</b></div><p>웃기고 찡한 우리들의 승선 이야기를 카드뉴스로 만납니다. 공감되는 이야기는 동기와 가족에게도 나눠 주세요. 나눌수록 다시 더 풍성해집니다.</p><a class="ig" href="https://www.instagram.com/seafog84/" target="_blank" rel="noopener">인스타에서 승선 이야기 함께 보기</a></div>
   </div>
   <p class="asof">현재 인원은 2026년 12월 기준이고, 2,000명과 10,000명은 2027년에 함께 이루고 싶은 목표입니다.</p>
