@@ -442,7 +442,7 @@ function filt(){
  r.sort(st.sort==='d'?(a,b)=>b._d.localeCompare(a._d):(a,b)=>b.score-a.score||(b.n||1)-(a.n||1)||b._d.localeCompare(a._d));
  return r}
 function drawAud(){
- $('aud').innerHTML='<span class="audlab">내 상황을 골라 보세요 →</span>'+AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('')+'<a class="dl" href="#guide">첫 승선준비 다운로드</a>';
+ $('aud').innerHTML='<span class="audlab">내 상황을 골라 보세요 →</span>'+AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('')+'<a class="dl" href="#guide">깜짝선물</a>';
  const a=AUD.find(a=>a.k===aud);$('audh').textContent=a.hd;$('audtxt').textContent=a.t}
 function drawCats(){
  const ws=st.q.toLowerCase().split(/\s+/).filter(Boolean);const m={};base().filter(x=>(!st.nat||x.nature===st.nat)&&ws.every(w=>x._t.includes(w))).forEach(x=>m[x.cat]=(m[x.cat]||0)+1);
