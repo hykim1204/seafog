@@ -74,6 +74,34 @@ footer .red{color:#d92d20}
 .kk::before{content:"";width:18px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#191600}
 .kk:hover{background:#ffeb3b}.url{font-size:13px;color:var(--mute);margin-top:6px!important;overflow-wrap:anywhere}
 .join{margin:14px 0 0;font-size:15px;color:#3b5670;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.join .kk{margin-top:0}
+.ig{display:inline-flex;align-items:center;gap:7px;background:#c2246b;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px;min-height:44px;box-shadow:0 3px 0 #8f164d}
+.ig::before{content:"";width:17px;height:17px;border-radius:5px;border:2px solid #fff;background:radial-gradient(circle,transparent 3px,#fff 3.2px 5px,transparent 5.2px)}
+.ig:hover{background:#d52f7a}
+.with{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:4px 0 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.with p{margin:0;font-size:16px;line-height:1.5}.with p b{color:var(--sea)}
+.with .btns{display:flex;flex-wrap:wrap;gap:8px}.with .kk{margin-top:0}
+.goal{background:#fff}.goal .wrap{padding-block:40px}
+.goal h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 8px}
+.goal .say{margin:0 0 20px;font-size:17px;color:#3b5670;max-width:60em}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.goals>div{border-radius:18px;padding:22px 22px 24px;background:#fff8d6}.goals>div+div{background:#fdeaf2}
+.goals h3{margin:0;font-size:18px}
+.goals .to{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 10px;font-size:17px;color:#3b5670}
+.goals .to b{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,50px);line-height:1.1;color:var(--ink);white-space:nowrap}
+.goals p{margin:0 0 14px;font-size:16px}.goals .kk{margin-top:0}
+.goal .asof{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.with p,.goal{word-break:keep-all}
+@media(max-width:480px){.with .btns{width:100%}.with .btns a{flex:1 1 0;justify-content:center;padding:10px 6px;font-size:14px;white-space:nowrap}}
+nav.aud a.dl{flex:none;display:inline-flex;align-items:center;font-size:15px;font-weight:700;color:#fff;background:var(--buoy-ink);border-radius:999px;padding:9px 16px;min-height:44px;text-decoration:none;white-space:nowrap}
+nav.aud a.dl:hover{background:#b93a1f}
+@media(max-width:960px){nav.aud .wrap .audlab{order:-2}nav.aud .wrap a.dl{order:-1}}
+@media(max-width:640px){nav.aud #aud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav.aud .wrap .audlab{grid-column:1/3;width:auto;white-space:normal;word-break:keep-all;line-height:1.3}nav.aud .wrap a.dl{grid-column:3/6;justify-content:center;font-size:14px;padding:5px 8px}}
+.guide{background:#cde8f7;scroll-margin-top:70px}.guide .wrap{padding-block:36px;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:22px 36px;align-items:center;word-break:keep-all}
+.guide img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 12px 30px rgba(13,43,69,.28)}
+.guide h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 8px}.guide p{margin:0 0 10px;font-size:17px;max-width:44em}
+.guide .get{display:inline-flex;align-items:center;background:var(--buoy-ink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border-radius:12px;padding:12px 22px;min-height:52px;margin:6px 0 10px}.guide .get:hover{background:#b93a1f}
+.guide small{display:block;font-size:14px;color:#3b5670}
+@media(max-width:640px){.guide{scroll-margin-top:112px}.guide .wrap{grid-template-columns:minmax(0,1fr)}.guide img{width:150px}}
 /* counters */
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-block:18px 30px}
 .nums div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;overflow:hidden}
@@ -215,6 +243,7 @@ footer p{margin:0}
     <div class="sbox"><input id="q" type="search" placeholder="무엇이 궁금하세요? 예: 비과세, 실습선사, LNG, 로테이션" autocomplete="off"><button type="button" id="qgo" class="qgo">검색</button><div id="qdrop" class="qdrop" hidden></div></div>
     <p class="hint">많이 찾는 말 <span id="hot" style="display:contents"></span></p>
   </div>
+  <div class="with"><p><b>여기 없는 질문은 오픈채팅에서, 승선 이야기는 인스타에서.</b><br>안개 속에서도, 함께면 길이 보입니다.</p><div class="btns"><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">오픈채팅 함께하기</a><a class="ig" href="https://www.instagram.com/seafog84/" target="_blank" rel="noopener">인스타 함께하기</a></div></div>
   <div class="controls"><div class="chips" id="cats"></div></div>
   <div class="row2">
    <span class="count" id="count"></span>
@@ -230,6 +259,18 @@ footer p{margin:0}
   <section class="list" id="listsec"><h2 id="listh">질문과 답</h2><div class="grid" id="list"></div><button class="more" id="more" type="button">더 보기</button></section>
  </div>
 </main>
+
+<section class="guide band" id="guide">
+ <div class="wrap">
+  <img src="first-boarding-cover.jpg" width="525" height="744" alt="[씨포그 Seafog 안내서] 첫 승선준비 표지">
+  <div>
+   <h2 class="disp">첫 승선준비, 한 권으로 받아 가세요</h2>
+   <p>진로 고민부터 첫 월급까지, 선배들이 알려 드립니다. 질문과 답 94개, 만화, 장마다 쓰는 점검표를 담았습니다.</p>
+   <a class="get" href="https://hykim1204.github.io/seafog/Seafog_first_boarding_guide.pdf" target="_blank" rel="noopener">첫 승선준비 다운로드 (PDF)</a>
+   <small>무료 · 133쪽 · 약 3MB · 개정 2판(2026년 12월). 법과 금액은 바뀌니 신청하거나 계약하기 전에 다시 확인하세요.</small>
+  </div>
+ </div>
+</section>
 
 <header class="band">
  <div class="wrap">
@@ -343,6 +384,18 @@ footer p{margin:0}
  </div>
 </section>
 
+<section class="goal band">
+ <div class="wrap">
+  <h2 class="disp">2027년, 함께 항해할 동료를 기다립니다</h2>
+  <p class="say">한 사람이 더 오면 질문이 하나 늘고, 답해 줄 선배도 한 명 늘어납니다. 지망생도, 가족도, 현직 선후배도 모두 환영합니다.</p>
+  <div class="goals">
+   <div><h3>오픈채팅</h3><div class="to"><span>지금 991명, 2027년에는</span><b>2,000명</b></div><p>혼자 고민하던 질문을 편하게 꺼내 놓으세요. 먼저 겪어 본 선후배가 함께 답을 찾습니다. 함께할수록 더 성장합니다.</p><a class="kk" href="https://open.kakao.com/o/gF9jYnIe" target="_blank" rel="noopener">오픈채팅에서 함께 묻고 답하기</a></div>
+   <div><h3>인스타그램 @seafog84</h3><div class="to"><span>지금 1,390명, 2027년에는</span><b>10,000명</b></div><p>웃기고 찡한 우리들의 승선 이야기를 카드뉴스로 만납니다. 공감되는 이야기는 동기와 가족에게도 나눠 주세요. 나눌수록 다시 더 풍성해집니다.</p><a class="ig" href="https://www.instagram.com/seafog84/" target="_blank" rel="noopener">인스타에서 승선 이야기 함께 보기</a></div>
+  </div>
+  <p class="asof">현재 인원은 2026년 12월 기준이고, 2,000명과 10,000명은 2027년에 함께 이루고 싶은 목표입니다.</p>
+ </div>
+</section>
+
 <section class="how band" style="background:var(--sky)">
  <div class="wrap">
   <h2 class="disp">이 지식창고는 함께 만들었습니다</h2>
@@ -386,7 +439,7 @@ function filt(){
  r.sort(st.sort==='d'?(a,b)=>b._d.localeCompare(a._d):(a,b)=>b.score-a.score||(b.n||1)-(a.n||1)||b._d.localeCompare(a._d));
  return r}
 function drawAud(){
- $('aud').innerHTML='<span class="audlab">내 상황을 골라 보세요 →</span>'+AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('');
+ $('aud').innerHTML='<span class="audlab">내 상황을 골라 보세요 →</span>'+AUD.map(a=>`<button type="button" data-k="${a.k}" aria-pressed="${a.k===aud}">${a.n}<span>${a.k?D.filter(x=>x.aud.includes(a.k)).length:D.length}</span></button>`).join('')+'<a class="dl" href="#guide">첫 승선준비 다운로드</a>';
  const a=AUD.find(a=>a.k===aud);$('audh').textContent=a.hd;$('audtxt').textContent=a.t}
 function drawCats(){
  const ws=st.q.toLowerCase().split(/\s+/).filter(Boolean);const m={};base().filter(x=>(!st.nat||x.nature===st.nat)&&ws.every(w=>x._t.includes(w))).forEach(x=>m[x.cat]=(m[x.cat]||0)+1);
@@ -407,14 +460,14 @@ function draw(){
  $('count').innerHTML=`<b>${r.length}</b>개 질문`+(st.q?` · 검색어 ‘${esc(st.q)}’ <button type="button" class="qclr" id="qclr">검색어 지우기</button>`:'');trackQ()}
 let _tq,_lq='';function trackQ(){clearTimeout(_tq);const t=st.q;if(t.length<2||t===_lq)return;_tq=setTimeout(()=>{_lq=t;gtag('event','view_search_results',{search_term:t.slice(0,60),results:filt().length})},1500)}
 function setAud(k,push){if(push)gtag('event','select_content',{content_type:'audience',item_id:AUD.find(a=>a.k===k).h});aud=k;cat='';page=30;drawAud();drawCats();draw();if(push){const h=AUD.find(a=>a.k===k).h;history.replaceState(null,'',h==='all'?location.pathname:'#'+h)}}
-function fromHash(){const h=location.hash.slice(1);const a=AUD.find(x=>x.h===h);setAud(a?a.k:'',false)}
+function fromHash(){const h=location.hash.slice(1);if(h==='guide')requestAnimationFrame(()=>$('guide').scrollIntoView());const a=AUD.find(x=>x.h===h);setAud(a?a.k:'',false)}
 function countUp(){
  const els=[...document.querySelectorAll('.nums b[data-n]')];
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const t0=performance.now(),dur=1600;
  function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;els.forEach(b=>{b.textContent=Math.round(+b.dataset.n*(still?1:e)).toLocaleString()+(p>=1||still?(b.dataset.s||''):'')});if(p<1&&!still)requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
-$('aud').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setAud(b.dataset.k,true);document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('aud').addEventListener('click',e=>{if(e.target.closest('a.dl')){e.preventDefault();$('guide').scrollIntoView({behavior:'smooth',block:'start'});return}const b=e.target.closest('button');if(b){setAud(b.dataset.k,true);document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;page=30;drawCats();draw();toRes()}});
 function drop(){const d=$('qdrop');if(!st.q){d.hidden=true;return}const r=filt();d.innerHTML=r.length?r.slice(0,6).map(x=>`<button type="button" data-i="${x._i}">${hl(x.q)}</button>`).join('')+`<button type="button" class="all">찾은 질문 ${r.length}개 모두 보기 ↓</button>`:'<p>맞는 질문이 없습니다. 검색어를 줄이거나 다른 말로 찾아 보세요.</p>';d.hidden=false}
 function toRes(){requestAnimationFrame(()=>{const t=$('topsec').hidden?($('listsec').hidden?$('pick'):$('listh')):$('topsec');t.scrollIntoView({behavior:'smooth',block:'start'})})}
